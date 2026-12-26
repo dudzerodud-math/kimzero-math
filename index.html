@@ -805,6 +805,15 @@
       '2027-01-01': [ { time: '', title: '일본 여행' } ],
       '2027-01-04': [ { time: '15:30–17:30', title: '면접' } ],
     };
+    // 2027년 1~2월 매주 수·목: 와이디 아카데미 수학조교
+    (function () {
+      for (var d = new Date(2027, 0, 1); d < new Date(2027, 2, 1); d.setDate(d.getDate() + 1)) {
+        var w = d.getDay();
+        if (w !== 3 && w !== 4) continue;
+        var k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        (SCHEDULES[k] = SCHEDULES[k] || []).push({ time: '16:30–22:00', title: '와이디 아카데미 수학조교' });
+      }
+    })();
     (function () {
       var dows = ['일', '월', '화', '수', '목', '금', '토'];
       var now = new Date();
